@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ChevronRight, Check, Users, Briefcase, FileText, DollarSign, Bell, Settings, Zap, ArrowRight } from "lucide-react";
+import { ChevronRight, Check, Users, Briefcase, FileText, DollarSign, Bell, Settings, Zap, ArrowRight, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("all");
+  const [showVideoModal, setShowVideoModal] = useState(false);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -49,7 +50,7 @@ export default function Home() {
                 <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                   Start Free Trial <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
-                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10">
+                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10" onClick={() => setShowVideoModal(true)}>
                   Watch Demo
                 </Button>
               </div>
@@ -65,6 +66,33 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Video Modal */}
+      {showVideoModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-6 border-b border-border sticky top-0 bg-white">
+              <h3 className="text-2xl font-bold text-primary">Avileer BuildOS Demo</h3>
+              <button onClick={() => setShowVideoModal(false)} className="text-muted-foreground hover:text-foreground transition">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            <div className="p-6">
+              <video
+                controls
+                className="w-full aspect-video bg-black rounded-lg"
+                poster="https://d2xsxph8kpxj0f.cloudfront.net/114330094/VHscnP97uM9cmH6KYriLp4/youtube_cta_screen_96f98b63.png"
+              >
+                <source src="/manus-storage/avileer_youtube_promo_a301961f.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p className="mt-6 text-muted-foreground">
+                Watch how Avileer BuildOS helps contractors manage their entire business from one simple dashboard. See how to track projects, manage invoices, and never miss a payment reminder.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Dashboard Mockup */}
       <section className="py-20 px-4 bg-white">
