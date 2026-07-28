@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="H&G Golden Contractors — Premier Home Construction & Total Remodeling. Specializing in HVAC, Roofing & Repairs. Serving Atlantic County, NJ since 2017." />
+  <title>H&G Golden Contractors | South Jersey Construction & HVAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #66716c;
+      --paper: #f4f1eb;
+      --white: #ffffff;
+      --forest: #233d32;
+      --forest-2: #315345;
+      --copper: #b86b36;
+      --line: rgba(23, 33, 29, 0.14);
+      --shadow: 0 24px 70px rgba(24, 38, 31, 0.15);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.05; margin: 0; letter-spacing: -0.035em; }
+    h1 { font-size: clamp(3.1rem, 7vw, 6.9rem); font-weight: 500; max-width: 900px; }
+    h2 { font-size: clamp(2.25rem, 4.3vw, 4.65rem); font-weight: 500; }
+    h3 { font-size: 1.35rem; }
+    p { margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--copper); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); background: #a75f2e; }
+    .btn-secondary { border-color: rgba(255,255,255,.55); color: #fff; backdrop-filter: blur(8px); }
+    .btn-secondary:hover { background: rgba(255,255,255,.12); }
+    .btn-dark { background: var(--forest); color: white; }
+
+    header {
+      position: absolute;
+      z-index: 20;
+      inset: 0 0 auto 0;
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.22);
+    }
+    .nav { height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; display: grid; place-items: center;
+      font-family: "Manrope"; font-size: .86rem;
+    }
+    nav ul { display: flex; list-style: none; padding: 0; margin: 0; gap: 28px; font-size: .93rem; font-weight: 600; }
+    nav a { opacity: .88; }
+    nav a:hover { opacity: 1; }
+    .menu-btn { display: none; background: none; border: 0; color: white; font-size: 1.6rem; }
+
+    .hero {
+      min-height: 830px;
+      color: #fff;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(15,25,21,.25) 0%, rgba(15,25,21,.88) 88%),
+        url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2200&q=85') center/cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -22% auto;
+      width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 210px 0 84px; width: 100%; }
+    .hero-kicker { color: rgba(255,255,255,.8); margin-bottom: 26px; }
+    .hero-bottom { margin-top: 42px; display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+    .hero-copy { max-width: 560px; color: rgba(255,255,255,.78); font-size: 1.1rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .trust-strip { background: var(--white); border-bottom: 1px solid var(--line); }
+    .trust-row { min-height: 104px; display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); align-items: center; }
+    .trust-row > div { padding: 22px 26px; border-right: 1px solid var(--line); }
+    .trust-row > div:first-child { padding-left: 0; }
+    .trust-row > div:last-child { border-right: 0; }
+    .trust-label { color: var(--muted); font-size: .83rem; text-transform: uppercase; letter-spacing: .12em; }
+    .trust-value { margin-top: 6px; font-weight: 700; }
+
+    section { padding: 120px 0; }
+    .section-head { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; align-items: end; margin-bottom: 60px; }
+    .section-head p { max-width: 620px; color: var(--muted); font-size: 1.05rem; }
+
+    .services { background: var(--paper); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .service-card {
+      min-height: 440px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      color: #fff;
+      isolation: isolate;
+    }
+    .service-card img { position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
+    .service-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 22%, rgba(13,22,18,.88) 100%); z-index: -1; }
+    .service-card:hover img { transform: scale(1.04); }
+    .service-content { position: absolute; inset: auto 30px 30px; }
+    .service-num { font-size: .78rem; opacity: .7; margin-bottom: 12px; }
+    .service-content p { margin-top: 12px; color: rgba(255,255,255,.72); max-width: 450px; }
+
+    /* Ratings bar */
+    .ratings-strip { background: var(--forest); color: #fff; padding: 36px 0; }
+    .ratings-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .rating-item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .rating-score { font-family: "Manrope", sans-serif; font-size: 2rem; font-weight: 700; }
+    .rating-label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+    .rating-stars { color: #f5c842; font-size: 1rem; letter-spacing: 2px; }
+    .rating-divider { width: 1px; height: 56px; background: rgba(255,255,255,.18); }
+
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: stretch; }
+    .about-photo { min-height: 650px; border-radius: var(--radius); overflow: hidden; }
+    .about-photo img { height: 100%; object-fit: cover; }
+    .about-panel { background: var(--forest); color: white; padding: clamp(36px, 6vw, 76px); border-radius: var(--radius); display: flex; flex-direction: column; justify-content: space-between; }
+    .about-panel p { margin-top: 28px; color: rgba(255,255,255,.72); font-size: 1.05rem; }
+    .about-list { margin-top: 44px; display: grid; gap: 18px; }
+    .about-list div { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; gap: 20px; }
+
+    .projects { background: #e9e5dd; }
+    .project-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .project-card { position: relative; min-height: 600px; border-radius: var(--radius); overflow: hidden; }
+    .project-card.small { min-height: 291px; }
+    .project-stack { display: grid; gap: 18px; }
+    .project-card img { height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .project-card:hover img { transform: scale(1.035); }
+    .project-label { position: absolute; left: 22px; bottom: 22px; background: rgba(255,255,255,.94); padding: 13px 17px; border-radius: 999px; font-weight: 700; font-size: .88rem; }
+
+    /* Testimonials */
+    .testimonials { background: var(--paper); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius); padding: 36px 32px; display: flex; flex-direction: column; gap: 20px; }
+    .testimonial-stars { color: #f5c842; font-size: 1.1rem; letter-spacing: 2px; }
+    .testimonial-text { color: var(--ink); font-size: 1.02rem; line-height: 1.65; flex: 1; }
+    .testimonial-author { border-top: 1px solid var(--line); padding-top: 18px; }
+    .testimonial-name { font-weight: 700; }
+    .testimonial-location { color: var(--muted); font-size: .88rem; margin-top: 3px; }
+
+    .process { background: var(--white); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: steps; }
+    .step { min-height: 285px; padding: 30px; border-radius: 22px; border: 1px solid var(--line); counter-increment: steps; }
+    .step::before { content: "0" counter(steps); display: block; color: var(--copper); font-weight: 800; margin-bottom: 70px; }
+    .step p { margin-top: 14px; color: var(--muted); }
+
+    /* FAQ */
+    .faq { background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .faq-item { background: var(--white); border-radius: 20px; padding: 30px 28px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 12px; }
+    .faq-item p { color: var(--muted); font-size: .97rem; line-height: 1.65; }
+
+    /* Financing */
+    .financing { background: var(--white); }
+    .financing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .financing-card { border: 1px solid var(--line); border-radius: 22px; padding: 36px 28px; }
+    .financing-icon { font-size: 2rem; margin-bottom: 18px; }
+    .financing-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .financing-card p { color: var(--muted); font-size: .97rem; }
+
+    .cta { padding: 44px 0 120px; background: var(--white); }
+    .cta-wrap {
+      min-height: 520px;
+      border-radius: 34px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      background: var(--forest);
+      color: #fff;
+    }
+    .cta-copy { padding: clamp(42px, 6vw, 76px); display: flex; flex-direction: column; justify-content: center; }
+    .cta-copy p { color: rgba(255,255,255,.72); margin: 25px 0 34px; max-width: 520px; }
+    .estimate-form { padding: clamp(32px, 4vw, 56px); background: #f6f3ed; color: var(--ink); display: grid; align-content: center; gap: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; background: #fff; outline: none; }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--copper); box-shadow: 0 0 0 3px rgba(184,107,54,.12); }
+    .form-note { font-size: .78rem; color: var(--muted); }
+
+    footer { background: #15231d; color: #fff; padding: 70px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr .7fr .8fr .9fr; gap: 40px; }
+    .footer-copy { color: rgba(255,255,255,.62); margin-top: 18px; max-width: 440px; }
+    .footer-title { font-weight: 800; margin-bottom: 16px; }
+    .footer-links { display: grid; gap: 9px; color: rgba(255,255,255,.7); }
+    .footer-hours { color: rgba(255,255,255,.62); font-size: .9rem; margin-top: 12px; line-height: 1.8; }
+    .footer-emergency { color: var(--copper); font-size: .85rem; font-weight: 700; margin-top: 10px; }
+    .footer-bottom { margin-top: 58px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.48); display: flex; justify-content: space-between; gap: 20px; font-size: .83rem; }
+
+    @media (max-width: 900px) {
+      nav ul, header .btn { display: none; }
+      .menu-btn { display: block; }
+      .hero { min-height: 760px; }
+      .hero-bottom, .section-head, .about-grid, .cta-wrap { grid-template-columns: 1fr; display: grid; }
+      .trust-row { grid-template-columns: 1fr 1fr; }
+      .trust-row > div { border-bottom: 1px solid var(--line); }
+      .services-grid, .project-grid, .testimonials-grid, .faq-grid, .financing-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .ratings-row { justify-content: center; }
+      .rating-divider { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1180px); }
+      section { padding: 86px 0; }
+      .hero { min-height: 710px; }
+      .hero-content { padding-top: 150px; padding-bottom: 54px; }
+      h1 { font-size: clamp(3rem, 16vw, 4.65rem); }
+      .hero-bottom { margin-top: 28px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .trust-row { grid-template-columns: 1fr; padding: 12px 0; }
+      .trust-row > div { border-right: 0; padding: 14px 0; }
+      .section-head { gap: 24px; margin-bottom: 38px; }
+      .services-grid { gap: 14px; }
+      .service-card { min-height: 390px; }
+      .about-photo { min-height: 420px; }
+      .project-card { min-height: 430px; }
+      .project-card.small { min-height: 260px; }
+      .process-grid, .field-row, .footer-grid { grid-template-columns: 1fr; }
+      .step { min-height: 230px; }
+      .step::before { margin-bottom: 45px; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="H&G Golden Contractors home">
+        <span class="brand-mark">H&G</span>
+        <span>Golden Contractors</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Get Your Free Estimate</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow hero-kicker">Premier Home Construction &amp; Total Remodeling</div>
+        <h1>Elevating Atlantic County Homes since 2017.</h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">Specializing in HVAC, Roofing &amp; Repairs. H&amp;G Golden Contractors is a family-owned team serving South Jersey homeowners with unmatched dedication to quality and customer satisfaction.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-secondary">View Our Work</a>
+            <a href="#contact" class="btn btn-primary">Get Your Free Estimate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-row">
+        <div><div class="trust-label">Google Rating</div><div class="trust-value">4.9 / 5.0 ★ — 100+ Reviews</div></div>
+        <div><div class="trust-label">Angi</div><div class="trust-value">5-Star Rated</div></div>
+        <div><div class="trust-label">HomeAdvisor</div><div class="trust-value">Top Rated</div></div>
+        <div><div class="trust-label">BBB</div><div class="trust-value">A+ Rating</div></div>
+        <div><div class="trust-label">Licensed &amp; Insured</div><div class="trust-value">NJ Certified</div></div>
+      </div>
+    </div>
+
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">What we do</span></div>
+          <div>
+            <h2>One Contractor. Every Home Service.</h2>
+            <p style="margin-top:24px">HVAC &bull; Interior Renovations &bull; Exterior Work &bull; Electrical &bull; Plumbing. Why juggle multiple contractors when one trusted team can handle it all?</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=82" alt="Modern renovated kitchen" />
+            <div class="service-content">
+              <div class="service-num">01</div>
+              <h3>Home Renovations</h3>
+              <p>Transform your living spaces with expert kitchen, bathroom, and interior remodeling services. Kitchens, bathrooms, basements, additions, flooring, drywall, and painting.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1400&q=82" alt="Roofing work on a home" />
+            <div class="service-content">
+              <div class="service-num">02</div>
+              <h3>Roofing &amp; Exterior Work</h3>
+              <p>Roofing, siding, decks, and outdoor improvements that enhance your home's curb appeal and value. Roof repair and replacement, gutters, and exterior restoration.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=82" alt="HVAC service technician" />
+            <div class="service-content">
+              <div class="service-num">03</div>
+              <h3>HVAC Systems</h3>
+              <p>Complete heating, cooling, and ventilation services. Installation, repair, and maintenance by certified technicians. 24/7 emergency service available.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=82" alt="Finished home interior" />
+            <div class="service-content">
+              <div class="service-num">04</div>
+              <h3>General Contracting</h3>
+              <p>Coordinated project planning and construction services tailored to your property, goals, and budget. Flexible financing available with approved credit.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- RATINGS STRIP -->
+    <div class="ratings-strip">
+      <div class="container ratings-row">
+        <div class="rating-item">
+          <div class="rating-score">4.9</div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-label">Google Rating</div>
+        </div>
+        <div class="rating-divider"></div>
+        <div class="rating-item">
+          <div class="rating-score">100+</div>
+          <div class="rating-label">Verified Reviews</div>
+        </div>
+        <div class="rating-divider"></div>
+        <div class="rating-item">
+          <div class="rating-score">5★</div>
+          <div class="rating-label">Angi Rated</div>
+        </div>
+        <div class="rating-divider"></div>
+        <div class="rating-item">
+          <div class="rating-score">A+</div>
+          <div class="rating-label">BBB Rating</div>
+        </div>
+        <div class="rating-divider"></div>
+        <div class="rating-item">
+          <div class="rating-score">2017</div>
+          <div class="rating-label">Serving South Jersey</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1500&q=84" alt="H&G Golden Contractors team on the job" /></div>
+        <div class="about-panel">
+          <div>
+            <span class="eyebrow" style="color:#d79a70">About H&amp;G</span>
+            <h2 style="margin-top:24px">A Family Business Dedicated to Excellence.</h2>
+            <p>Since 2017, H&amp;G Golden Contractors has been serving South Jersey families with unmatched dedication to quality and customer satisfaction. As a family-owned business, we treat every project as if it were our own home.</p>
+          </div>
+          <div class="about-list">
+            <div><span>Family-Owned &amp; Operated — personal service and accountability you can trust</span><strong>01</strong></div>
+            <div><span>Free, No-Obligation Estimates — transparent pricing with no hidden fees</span><strong>02</strong></div>
+            <div><span>Unmatched Attention to Detail — every project gets our complete focus and care</span><strong>03</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Our Recent Work</span></div>
+          <div><h2>Quality and craftsmanship that sets us apart.</h2></div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=84" alt="Modern Kitchen Remodel" />
+            <div class="project-label">Modern Kitchen Remodel</div>
+          </article>
+          <div class="project-stack">
+            <article class="project-card small">
+              <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=84" alt="Luxury Bathroom Upgrade" />
+              <div class="project-label">Luxury Bathroom Upgrade</div>
+            </article>
+            <article class="project-card small">
+              <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1200&q=84" alt="Outdoor Deck Build" />
+              <div class="project-label">Outdoor Deck Build</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Client Reviews</span></div>
+          <div>
+            <h2>What Our Clients Are Saying.</h2>
+            <p style="margin-top:24px">Don't just take our word for it. Here's what our satisfied customers have to say about working with H&amp;G Golden Contractors.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"H&amp;G Golden Contractors did an amazing job on our kitchen renovation. The attention to detail and professionalism was outstanding!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-name">Sarah Johnson</div>
+              <div class="testimonial-location">Mays Landing, NJ</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Our new HVAC system works perfectly. The team was punctual, clean, and explained everything clearly. Highly recommend!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-name">Michael Chen</div>
+              <div class="testimonial-location">Atlantic City, NJ</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"From start to finish, the deck project exceeded our expectations. Quality craftsmanship at a fair price. Will definitely hire again!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-name">Jennifer Martinez</div>
+              <div class="testimonial-location">Egg Harbor Township, NJ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FINANCING -->
+    <section class="financing" id="financing">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Financing</span></div>
+          <div>
+            <h2>Affordable Solutions for Every Budget.</h2>
+            <p style="margin-top:24px">Quality home improvements shouldn't break the bank. We offer flexible payment options to make your dream project a reality.</p>
+          </div>
+        </div>
+        <div class="financing-grid">
+          <div class="financing-card">
+            <div class="financing-icon">💳</div>
+            <h3>Flexible Financing</h3>
+            <p>Low monthly payments with approved credit. Multiple financing plans available to fit your budget.</p>
+          </div>
+          <div class="financing-card">
+            <div class="financing-icon">💰</div>
+            <h3>Competitive Pricing</h3>
+            <p>We provide transparent, upfront pricing with no hidden fees. Get the best value for your investment.</p>
+          </div>
+          <div class="financing-card">
+            <div class="financing-icon">📋</div>
+            <h3>Free Estimates</h3>
+            <p>No-obligation, detailed quotes for your project. Know exactly what to expect before we start.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">How it works</span></div>
+          <div><h2>A clear path from first call to finished project.</h2></div>
+        </div>
+        <div class="process-grid">
+          <article class="step"><h3>Tell Us About Your Project</h3><p>Share what you want to repair, replace, or improve. We respond to all requests within 24 hours.</p></article>
+          <article class="step"><h3>On-Site Consultation</h3><p>We review the property, discuss options, and clarify the scope. Same-day or next-day visits available for urgent projects.</p></article>
+          <article class="step"><h3>Proposal &amp; Scheduling</h3><p>You receive transparent, detailed project pricing with no hidden fees before work is scheduled.</p></article>
+          <article class="step"><h3>Build &amp; Final Review</h3><p>We complete the work and walk through the finished project with you. Your satisfaction is guaranteed.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">FAQ</span></div>
+          <div>
+            <h2>Frequently Asked Questions.</h2>
+            <p style="margin-top:24px">Get answers to common questions about our services, pricing, and process.</p>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Do you offer emergency HVAC services?</h3>
+            <p>Yes! We provide 24/7 emergency HVAC repair services throughout Atlantic County. Call us anytime at (609) 697-0006 for immediate assistance.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How quickly can you provide an estimate?</h3>
+            <p>We respond to all estimate requests within 24 hours. For urgent projects, we can often schedule a same-day or next-day visit to assess your needs and provide a detailed quote.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What areas do you serve?</h3>
+            <p>We proudly serve all of Atlantic County, NJ, including Mays Landing, Atlantic City, Egg Harbor Township, Pleasantville, Somers Point, and surrounding communities.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are you licensed and insured?</h3>
+            <p>Absolutely. H&amp;G Golden Contractors is fully licensed, bonded, and insured. We hold all necessary certifications including NJ Home Improvement Contractor License and HVAC/EPA certifications.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do you offer financing options?</h3>
+            <p>Yes! We offer flexible financing plans with approved credit to make your home improvement projects more affordable. Ask us about available payment options when you request your estimate.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What services do you specialize in?</h3>
+            <p>We specialize in HVAC systems, home renovations (kitchens, bathrooms, basements), roofing, siding, decks, and full-service general contracting for South Jersey homeowners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CTA / CONTACT -->
+    <section class="cta" id="contact">
+      <div class="container cta-wrap">
+        <div class="cta-copy">
+          <span class="eyebrow" style="color:#d79a70">Start your project</span>
+          <h2 style="margin-top:24px">Ready to Start Your Next Home Project?</h2>
+          <p>Contact us today for a free, no-pressure estimate. Let's build something great together. We respond within 24 hours — no obligation, transparent pricing.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="tel:+16096970006">Call (609) 697-0006</a>
+          </div>
+        </div>
+        <form class="estimate-form" onsubmit="handleFormSubmit(event)">
+          <h3 style="margin-bottom:8px">Get Your FREE Estimate Today!</h3>
+          <div class="field-row">
+            <input required aria-label="Name" placeholder="Your name" />
+            <input required type="tel" aria-label="Phone" placeholder="Phone number" />
+          </div>
+          <input type="email" aria-label="Email" placeholder="Email address" />
+          <select aria-label="Service">
+            <option value="">Select a service</option>
+            <option>HVAC Systems</option>
+            <option>Home Renovations</option>
+            <option>Roofing or Exterior Work</option>
+            <option>General Contracting</option>
+            <option>Other</option>
+          </select>
+          <textarea aria-label="Project details" placeholder="Tell us about your project"></textarea>
+          <button class="btn btn-dark" type="submit">Send Request</button>
+          <div class="form-note">✓ We respond within 24 hours &nbsp;•&nbsp; ✓ No obligation &nbsp;•&nbsp; ✓ Transparent pricing</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="brand-mark" style="border-color:rgba(255,255,255,.3)">H&G</span><span>Golden Contractors</span></div>
+          <p class="footer-copy">Family-owned and operated since 2017. Quality craftsmanship and honest service for South Jersey homeowners.</p>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <div class="footer-links">
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Our Services</div>
+          <div class="footer-links">
+            <span>HVAC Systems</span>
+            <span>Home Renovations</span>
+            <span>Exterior Work</span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Contact Us</div>
+          <div class="footer-links">
+            <a href="tel:+16096970006">(609) 697-0006</a>
+            <a href="mailto:contact@hggoldencontractors.com">contact@hggoldencontractors.com</a>
+            <span>Serving Mays Landing &amp; Atlantic County, NJ</span>
+          </div>
+          <div class="footer-hours">
+            Mon–Fri: 7:00 AM – 6:00 PM<br>
+            Saturday: 8:00 AM – 4:00 PM<br>
+            Sunday: Closed
+          </div>
+          <div class="footer-emergency">🔥 24/7 Emergency HVAC Service Available</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> H&amp;G Golden Contractors. All rights reserved.</span>
+        <span>Licensed &amp; Insured · NJ Certified · Atlantic County, NJ</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelector('.menu-btn').addEventListener('click', () => {
+      const links = ['Services', 'Projects', 'About', 'Process', 'FAQ', 'Contact'];
+      const target = prompt('Go to: ' + links.join(', '));
+      if (target) {
+        const id = target.toLowerCase();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Thank you! A member of the H&G Golden Contractors team will follow up within 24 hours.');
+    }
+  </script>
+</body>
+</html>
